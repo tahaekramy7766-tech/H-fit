@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H FIT - لوحة التحكم</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="admin-navbar">
+        <div class="admin-nav-container">
+            <div class="admin-logo">H FIT ADMIN</div>
+            <a href="index.html" class="back-to-site">← العودة للموقع</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#products" class="menu-link active" data-section="products">إدارة المنتجات</a></li>
+                <li><a href="#settings" class="menu-link" data-section="settings">الإعدادات</a></li>
+                <li><a href="#backup" class="menu-link" data-section="backup">النسخ الاحتياطي</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-content">
+            <!-- Products Section -->
+            <section id="products" class="content-section active">
+                <div class="section-header">
+                    <h1>إدارة المنتجات</h1>
+                    <button class="btn-primary" id="addProductBtn">+ إضافة منتج جديد</button>
+                </div>
+
+                <!-- Product Form -->
+                <div id="productForm" class="product-form hidden">
+                    <h2 id="formTitle">إضافة منتج جديد</h2>
+                    <form id="editProductForm">
+                        <input type="hidden" id="productId">
+                        
+                        <div class="form-group">
+                            <label>اسم المنتج</label>
+                            <input type="text" id="productName" placeholder="مثال: تي شيرت رياضي" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>الوصف</label>
+                            <textarea id="productDescription" placeholder="وصف المنتج" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>السعر ($)</label>
+                                <input type="number" id="productPrice" placeholder="49.99" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                            <label>الرمز التعبيري (احتياطي)</label>
+                            <input type="text" id="productEmoji" placeholder="👕" maxlength="2">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>صورة المنتج</label>
+                        <div class="image-upload-wrapper">
+                            <input type="file" id="productImage" accept="image/*" class="image-input">
+                            <div class="image-preview-container">
+                                <img id="imagePreview" class="image-preview hidden">
+                            </div>
+                            <button type="button" class="btn-secondary btn-small" id="removeImageBtn" style="display: none;">حذف الصورة</button>
+                <div id="productsList" class="products-list">
+                    <p class="empty-state">لا توجد منتجات حالياً</p>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h1>الإعدادات</h1>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="setting-card">
+                        <h3>رقم WhatsApp</h3>
+                        <p>رقم الهاتف المرتبط برسائل WhatsApp</p>
+                        <div class="setting-input-group">
+                            <input type="text" id="whatsappNumber" placeholder="+201121676602">
+                            <button class="btn-secondary" id="saveWhatsappBtn">حفظ</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>عنوان البريد الإلكتروني</h3>
+                        <p>البريد الإلكتروني للتواصل</p>
+                        <div class="setting-input-group">
+                            <input type="email" id="email" placeholder="hello@hfit.com">
+                            <button class="btn-secondary" id="saveEmailBtn">حفظ</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <h3>اسم العلامة التجارية</h3>
+                        <p>اسم علامتك التجارية</p>
+                        <div class="setting-input-group">
+                            <input type="text" id="brandName" placeholder="H FIT">
+                            <button class="btn-secondary" id="saveBrandBtn">حفظ</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Backup Section -->
+            <section id="backup" class="content-section">
+                <div class="section-header">
+                    <h1>النسخ الاحتياطي</h1>
+                </div>
+
+                <div class="backup-section">
+                    <div class="backup-card">
+                        <h3>📥 تحميل البيانات</h3>
+                        <p>احفظ جميع البيانات في ملف JSON</p>
+                        <button class="btn-primary" id="downloadBtn">تحميل النسخة الاحتياطية</button>
+                    </div>
+
+                    <div class="backup-card">
+                        <h3>📤 استعادة البيانات</h3>
+                        <p>استعد البيانات من ملف نسخة احتياطية</p>
+                        <input type="file" id="backupFile" accept=".json" style="display: none;">
+                        <button class="btn-primary" id="uploadBtn">اختر ملف للاستعادة</button>
+                    </div>
+                </div>
+
+                <div class="backup-info">
+                    <h3>⚠️ تحذير</h3>
+                    <p>تأكد من عمل نسخة احتياطية قبل حذف أي بيانات. يمكن استعادتها فقط من النسخة الاحتياطية.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
